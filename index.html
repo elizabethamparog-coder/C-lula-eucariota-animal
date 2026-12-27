@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Hoja inteligente | Célula eucariota animal</title>
+<style>
+:root{
+  --ink:#172033;--blue:#1769aa;--line:#20242b;--soft:#eef5fb;
+  --pink:#e85d83;--navy:#2862ad;--orange:#f28c28;--purple:#8950a5;
+  --yellow:#f2c94c;--teal:#219b91;--green:#36a852;--lime:#a4c83d;
+  --sky:#73bde8;--brown:#95613d;--coral:#ee805b;--strongpink:#d94d85;
+  --paleYellow:#f4df83;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:1440px;margin:auto;padding:22px 24px 32px}
+header{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin:4px 0 22px}
+h1{margin:0;color:var(--blue);font-size:clamp(1.65rem,4vw,2.8rem);font-weight:900;letter-spacing:.025em;text-align:center;line-height:1.1}
+.sound-title,.speak{border:1.5px solid #c8d5e2;background:#fff;color:#172033;cursor:pointer;display:inline-grid;place-items:center;border-radius:50%;transition:.18s}
+.sound-title{width:48px;height:48px;font-size:1.35rem}
+.sound-title:hover,.speak:hover{background:#eaf4fc;border-color:var(--blue);transform:scale(1.04)}
+.sound-title:focus-visible,.speak:focus-visible,.paint-dot:focus-visible{outline:3px solid #75b8ed;outline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:start}
+.cell-panel{border:1px solid #e2e8ef;border-radius:20px;padding:10px;background:#fff;min-width:0}
+.cell-svg{display:block;width:100%;height:auto;max-height:820px}
+.cell-svg .part{fill:#fff;stroke:var(--line);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;transition:fill .2s}
+.cell-svg .detail{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cell-svg .dot{fill:#fff;stroke:var(--line);stroke-width:1.7}
+.cell-svg .part.colored{stroke-width:2.5}
+.cell-svg [data-part]{cursor:pointer}
+.cell-svg [data-part]:focus{outline:none;filter:drop-shadow(0 0 3px #1769aa)}
+.sidebar{border:1px solid #e2e8ef;border-radius:20px;padding:14px 15px;background:#fff}
+.section-title{margin:0 0 8px;padding:8px 12px;text-align:center;border:2px solid #d5e2ee;border-radius:999px;color:#1b4265;font-size:1.1rem;font-weight:850;letter-spacing:.04em}
+.part-list{list-style:none;margin:0;padding:0}
+.part-row{display:grid;grid-template-columns:34px minmax(0,1fr) 38px;gap:8px;align-items:center;min-height:43px;border-bottom:1px dashed #dce3e9}
+.part-row:last-child{border-bottom:0}
+.paint-dot{width:24px;height:24px;border:2px solid rgba(20,30,40,.16);border-radius:50%;padding:0;cursor:pointer;justify-self:center;box-shadow:0 1px 2px #00000012;transition:transform .15s,box-shadow .15s}
+.paint-dot:hover{transform:scale(1.14);box-shadow:0 0 0 4px #e9f2fa}
+.paint-dot[aria-pressed="true"]{outline:2px solid #24384b;outline-offset:2px}
+.part-name{font-size:.98rem;line-height:1.2;font-weight:550}
+.speak{width:33px;height:33px;font-size:1rem;justify-self:center}
+.group{margin-bottom:17px}
+.group:last-child{margin-bottom:0}
+.hint{margin:12px 3px 2px;color:#607080;font-size:.82rem;line-height:1.4}
+footer{margin-top:16px;text-align:center;color:#758394;font-size:.78rem}
+@media(max-width:850px){
+ main{padding:16px 12px 24px}
+ .layout{grid-template-columns:1fr}
+ .sidebar{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ .group{margin:0}
+ .hint{grid-column:1/-1}
+ .cell-panel{order:1}.sidebar{order:2}
+}
+@media(max-width:560px){
+ .sidebar{grid-template-columns:1fr}
+ h1{max-width:80%}
+ .cell-panel{padding:3px}
+ .part-name{font-size:.95rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>CÉLULA EUCARIOTA ANIMAL</h1>
+  <button class="sound-title" id="introAudio" aria-label="Escuchar introducción" title="Escuchar introducción">🔊</button>
+</header>
+
+<div class="layout">
+<section class="cell-panel" aria-label="Ilustración interactiva de una célula animal">
+<svg class="cell-svg" viewBox="0 0 760 650" role="img" aria-label="Dibujo en blanco y negro de una célula eucariota animal. Selecciona los puntos de colores para pintar cada parte.">
+  <defs>
+    <clipPath id="cellClip"><path d="M88 325 C78 185 177 77 340 56 C505 34 663 139 682 293 C700 442 592 567 424 590 C260 613 111 518 88 382Z"/></clipPath>
+  </defs>
+
+  <!-- Membrana plasmática y citoplasma -->
+  <g data-part="membrana">
+    <path class="part" style="fill:none" d="M88 325 C78 185 177 77 340 56 C505 34 663 139 682 293 C700 442 592 567 424 590 C260 613 111 518 88 382Z"/>
+    <path class="detail" d="M99 326 C91 193 185 91 342 69 C497 48 646 146 666 294 C683 430 579 550 422 574 C267 597 127 508 101 382Z"/>
+  </g>
+  <g data-part="citoplasma" clip-path="url(#cellClip)">
+    <path class="part" d="M100 320 C100 170 210 80 360 75 C530 68 660 170 665 320 C670 475 555 565 390 575 C225 585 110 490 100 320Z" />
+  </g>
+
+  <!-- Microvellosidades externas -->
+  <g data-part="microvellosidades">
+    <path class="part" d="M167 112 Q151 81 136 66 Q126 54 116 65 Q107 77 126 99 L145 124Z"/>
+    <path class="part" d="M289 66 Q281 32 290 14 Q297 2 309 12 Q318 21 311 65Z"/>
+    <path class="part" d="M581 126 Q610 104 628 107 Q644 110 636 126 Q630 138 600 151Z"/>
+    <path class="part" d="M681 282 Q717 269 738 281 Q750 292 738 304 Q725 313 684 309Z"/>
+    <path class="part" d="M654 482 Q687 488 700 506 Q707 520 693 526 Q678 529 646 503Z"/>
+    <path class="part" d="M505 579 Q526 609 517 628 Q509 641 496 629 Q487 617 490 585Z"/>
+    <path class="part" d="M321 590 Q315 624 299 636 Q286 644 280 630 Q277 616 297 588Z"/>
+    <path class="part" d="M112 465 Q82 482 69 500 Q61 514 75 521 Q91 526 125 490Z"/>
+  </g>
+
+  <!-- Núcleo -->
+  <g data-part="nucleo">
+    <path class="part" d="M205 300 C201 226 258 171 333 170 C411 168 468 224 466 300 C465 374 410 421 333 421 C254 421 207 376 205 300Z"/>
+    <path class="detail" d="M218 300 C214 236 266 185 333 184 C399 182 451 234 452 300 C453 363 404 406 333 407 C266 407 220 365 218 300Z"/>
+  </g>
+  <!-- Membrana nuclear -->
+  <g data-part="membranaNuclear">
+    <path class="part" style="fill:none" d="M205 300 C201 226 258 171 333 170 C411 168 468 224 466 300 C465 374 410 421 333 421 C254 421 207 376 205 300Z"/>
+    <g class="detail">
+      <path d="M229 213 l9 -6 M257 185 l8 -4 M291 174 l8 -2 M371 173 l9 3 M415 191 l8 6 M453 240 l4 9 M461 333 l-2 9 M433 389 l-8 6 M378 415 l-10 2 M279 405 l-9 -4 M225 360 l-4 -9"/>
+    </g>
+  </g>
+  <!-- Nucléolo -->
+  <g data-part="nucleolo">
+    <circle class="part" cx="337" cy="298" r="39"/>
+    <path class="detail" d="M315 290 Q334 270 353 291 Q366 307 344 322 Q324 333 311 312"/>
+  </g>
+
+  <!-- Retículo endoplasmático rugoso -->
+  <g data-part="rugoso">
+    <path class="part" d="M432 211 Q464 195 487 219 L522 250 Q533 261 521 274 L510 285 Q500 292 489 280 L448 245 Q432 233 432 211Z"/>
+    <path class="part" d="M453 265 Q479 247 499 269 L531 301 Q543 313 530 327 L520 338 Q508 345 496 333 L464 302 Q448 286 453 265Z"/>
+    <path class="part" d="M449 329 Q471 311 491 330 L514 354 Q526 366 514 379 L502 390 Q490 396 479 384 L457 361 Q441 345 449 329Z"/>
+    <g class="dot">
+      <circle cx="455" cy="222" r="3"/><circle cx="474" cy="234" r="3"/><circle cx="496" cy="253" r="3"/>
+      <circle cx="470" cy="276" r="3"/><circle cx="494" cy="296" r="3"/><circle cx="516" cy="316" r="3"/>
+      <circle cx="466" cy="340" r="3"/><circle cx="489" cy="359" r="3"/>
+    </g>
+  </g>
+  <!-- Retículo liso -->
+  <g data-part="liso">
+    <path class="part" d="M180 354 C160 335 151 312 164 297 C177 283 192 299 203 314 C215 330 226 338 240 336"/>
+    <path class="part" d="M177 379 C152 366 143 345 153 330 C165 313 184 331 197 348 C210 365 225 372 243 366"/>
+    <path class="part" d="M192 403 C169 391 160 373 170 358 C182 341 201 359 213 375 C225 391 238 397 253 390"/>
+  </g>
+
+  <!-- Mitocondrias -->
+  <g data-part="mitocondria">
+    <path class="part" d="M508 112 C530 91 570 102 584 126 C600 154 578 178 548 173 C516 168 491 135 508 112Z"/>
+    <path class="detail" d="M516 122 Q527 106 538 121 Q549 138 560 121 Q575 111 582 134 Q585 151 566 158 Q552 163 543 146 Q530 132 520 149 Q506 145 516 122Z"/>
+    <path class="part" d="M475 452 C495 431 535 439 548 462 C560 485 536 507 508 501 C481 496 458 471 475 452Z"/>
+    <path class="detail" d="M480 463 Q492 445 505 462 Q518 480 528 460 Q541 453 548 475 Q545 490 527 490 Q514 490 506 475 Q492 460 484 484"/>
+  </g>
+
+  <!-- Aparato de Golgi -->
+  <g data-part="golgi">
+    <path class="part" d="M105 253 Q130 237 161 250 Q183 259 190 272 Q166 284 137 274 Q115 268 105 253Z"/>
+    <path class="part" d="M99 272 Q126 260 158 275 Q180 285 185 298 Q160 308 130 295 Q108 287 99 272Z"/>
+    <path class="part" d="M104 294 Q128 283 155 298 Q173 308 176 321 Q151 331 127 318 Q110 310 104 294Z"/>
+    <path class="part" d="M118 319 Q139 310 159 322 Q174 331 173 342 Q152 350 134 340 Q121 334 118 319Z"/>
+    <path class="part" d="M183 243 Q197 235 204 246 Q208 257 194 262 Q181 260 183 243Z"/>
+    <path class="part" d="M89 282 Q98 273 105 283 Q110 294 98 299 Q86 297 89 282Z"/>
+  </g>
+
+  <!-- Ribosomas libres -->
+  <g data-part="ribosoma" class="dot">
+    <circle cx="260" cy="122" r="4"/><circle cx="195" cy="168" r="4"/><circle cx="570" cy="215" r="4"/>
+    <circle cx="610" cy="320" r="4"/><circle cx="580" cy="390" r="4"/><circle cx="400" cy="500" r="4"/>
+    <circle cx="282" cy="490" r="4"/><circle cx="155" cy="420" r="4"/><circle cx="350" cy="112" r="4"/>
+    <circle cx="620" cy="440" r="4"/><circle cx="230" cy="460" r="4"/><circle cx="390" cy="445" r="4"/>
+  </g>
+
+  <!-- Lisosoma, vacuola, peroxisoma -->
+  <g data-part="lisosoma">
+    <circle class="part" cx="596" cy="272" r="22"/>
+    <circle class="detail" cx="590" cy="267" r="5"/><circle class="detail" cx="604" cy="278" r="4"/>
+    <path class="detail" d="M584 278 l5 -5 M599 262 l5 4"/>
+  </g>
+  <g data-part="vacuola">
+    <path class="part" d="M579 350 C596 338 620 347 623 367 C626 388 603 402 585 391 C568 382 565 361 579 350Z"/>
+    <path class="detail" d="M582 361 Q600 350 613 367 Q617 382 597 387"/>
+  </g>
+  <g data-part="peroxisoma">
+    <circle class="part" cx="145" cy="190" r="16"/>
+    <path class="detail" d="M137 188 Q145 177 153 189 Q149 201 139 198Z"/>
+  </g>
+
+  <!-- Centriolos -->
+  <g data-part="centriolos">
+    <g transform="translate(300 458) rotate(-25)">
+      <rect class="part" x="-10" y="-42" width="20" height="82" rx="8"/>
+      <path class="detail" d="M-5 -31 v60 M2 -31 v60 M-10 -22 h20 M-10 -5 h20 M-10 12 h20 M-10 29 h20"/>
+    </g>
+    <g transform="translate(333 466) rotate(62)">
+      <rect class="part" x="-10" y="-42" width="20" height="82" rx="8"/>
+      <path class="detail" d="M-5 -31 v60 M2 -31 v60 M-10 -22 h20 M-10 -5 h20 M-10 12 h20 M-10 29 h20"/>
+    </g>
+  </g>
+
+  <!-- Microtúbulos / citoesqueleto -->
+  <g data-part="microtubulos">
+    <path class="detail" d="M245 218 Q275 192 310 191 M245 220 Q270 260 288 276 M405 204 Q430 175 450 165 M425 390 Q460 416 480 430 M228 367 Q200 405 183 430 M360 416 Q380 456 390 480"/>
+    <path class="detail" d="M253 226 Q285 210 310 208 M415 382 Q444 402 465 412"/>
+  </g>
+</svg>
+</section>
+
+<aside class="sidebar" aria-label="Lista de partes para colorear y escuchar">
+  <section class="group">
+    <h2 class="section-title">ORGANELOS</h2>
+    <ul class="part-list" id="organelles"></ul>
+  </section>
+  <section class="group">
+    <h2 class="section-title">ESTRUCTURAS</h2>
+    <ul class="part-list" id="structures"></ul>
+  </section>
+  <p class="hint">Toca una bolita para colorear esa parte. Tócala otra vez para volver al blanco y negro. Usa la bocina para escuchar la explicación.</p>
+</aside>
+</div>
+<footer>Material interactivo de Biología · Célula eucariota animal</footer>
+</main>
+
+<script>
+const introduction = "La célula eucariota animal es una célula avanzada que posee un núcleo definido donde se guarda el ADN. No tiene pared celular ni cloroplastos. Está formada por organelos rodeados por membranas que trabajan en equipo para cumplir las funciones vitales de nutrición, relación y reproducción. Es la unidad básica de los animales y del ser humano.";
+
+const data = [
+ {id:"nucleo",name:"Núcleo",color:"#e85d83",group:"organelles",audio:"El núcleo es el organelo más grande y el centro de control de la célula. Está rodeado por la membrana nuclear que tiene poros. Dentro guarda el ADN, que es el manual de instrucciones de la célula. Controla el crecimiento, la reproducción y todas las actividades celulares. Sin núcleo, la célula no podría funcionar correctamente."},
+ {id:"nucleolo",name:"Nucléolo",color:"#2862ad",group:"organelles",audio:"El nucléolo es una estructura redonda que está dentro del núcleo. No tiene membrana propia. Su función es fabricar los ribosomas, que son las fábricas de proteínas. Es como la fábrica de fábricas dentro de la célula, porque sin ribosomas no se podrían hacer proteínas."},
+ {id:"mitocondria",name:"Mitocondria",color:"#f28c28",group:"organelles",audio:"La mitocondria es conocida como la central de energía de la célula. Tiene doble membrana y su propio ADN. Su función es producir ATP, que es la energía que la célula usa para moverse, crecer y trabajar. Mientras más energía necesita una célula, como las del músculo, más mitocondrias tiene."},
+ {id:"rugoso",name:"Retículo rugoso",color:"#8950a5",group:"organelles",audio:"El retículo endoplasmático rugoso es una red de membranas pegada al núcleo, con ribosomas pegados que le dan aspecto rugoso. Su función es sintetizar proteínas, doblarlas y enviarlas al aparato de Golgi. Es como una línea de producción de proteínas."},
+ {id:"liso",name:"Retículo liso",color:"#f2c94c",group:"organelles",audio:"El retículo endoplasmático liso es una red de membranas sin ribosomas, por eso se ve liso. Su función es sintetizar lípidos, que son grasas, producir hormonas y detoxificar sustancias dañinas. Es muy abundante en las células del hígado."},
+ {id:"ribosoma",name:"Ribosoma",color:"#219b91",group:"organelles",audio:"El ribosoma es un organelo pequeño sin membrana, formado por ARN y proteínas. Su función es leer el mensaje del ADN y fabricar proteínas uniendo aminoácidos. Son las fábricas de proteínas de la célula y pueden estar libres en el citoplasma o pegados al retículo rugoso."},
+ {id:"golgi",name:"Aparato de Golgi",color:"#36a852",group:"organelles",audio:"El aparato de Golgi está formado por sacos planos apilados como tortitas. Su función es modificar, empaquetar y distribuir las proteínas y lípidos que vienen del retículo. Es como el correo de la célula, porque clasifica y envía cada producto a su destino correcto dentro o fuera de la célula."},
+ {id:"lisosoma",name:"Lisosoma",color:"#a4c83d",group:"organelles",audio:"El lisosoma es una bolsita llena de enzimas digestivas muy potentes. Su función es digerir partículas, bacterias, organelos viejos y sustancias de desecho. Es como el sistema de limpieza y reciclaje de la célula. Si se rompe, sus enzimas podrían dañar la célula."},
+ {id:"vacuola",name:"Vacuola",color:"#73bde8",group:"organelles",audio:"La vacuola en la célula animal es pequeña y puede haber varias. Su función es almacenar agua, nutrientes y sustancias de desecho. También ayuda a mantener el equilibrio de la célula. En las células vegetales es mucho más grande, pero en la animal es pequeña y temporal."},
+ {id:"peroxisoma",name:"Peroxisoma",color:"#95613d",group:"organelles",audio:"El peroxisoma es un organelo pequeño que contiene enzimas oxidativas. Su función es descomponer sustancias tóxicas, como el peróxido de hidrógeno, y oxidar ácidos grasos. Es como el detoxificador de la célula, porque protege a la célula de sustancias dañinas."},
+ {id:"centriolos",name:"Centriolos",color:"#ee805b",group:"organelles",audio:"Los centriolos son dos estructuras cilíndricas que están cerca del núcleo, formadas por microtúbulos. Su función es organizar el huso mitótico durante la división celular, para que los cromosomas se repartan correctamente entre las dos células hijas. Son esenciales para que la célula se divida bien."},
+ {id:"membrana",name:"Membrana plasmática",color:"#219b91",group:"structures",audio:"La membrana plasmática es una bicapa lipídica que rodea toda la célula. Su función es proteger, dar forma y regular la entrada y salida de sustancias. Es selectiva, deja pasar lo bueno como nutrientes y oxígeno, y bloquea lo dañino. También permite que la célula se comunique con otras células."},
+ {id:"membranaNuclear",name:"Membrana nuclear",color:"#d94d85",group:"structures",audio:"La membrana nuclear, también llamada envoltura nuclear, es una doble membrana que rodea al núcleo. Tiene poros nucleares que permiten el paso de mensajes entre el núcleo y el citoplasma. Su función es proteger el ADN y controlar qué entra y qué sale del núcleo."},
+ {id:"citoplasma",name:"Citoplasma",color:"#f4df83",group:"structures",audio:"El citoplasma es la matriz gelatinosa donde están flotando todos los organelos. Está formado por agua, sales y proteínas. En él ocurren muchas reacciones químicas importantes, como la primera parte de la producción de energía. Es como el espacio de trabajo donde todo sucede."},
+ {id:"microvellosidades",name:"Microvellosidades",color:"#8950a5",group:"structures",audio:"Las microvellosidades son pequeñas prolongaciones de la membrana plasmática, como pelitos. Su función es aumentar muchísimo la superficie de la célula para absorber mejor los nutrientes. Son muy abundantes en el intestino, donde necesitamos absorber los alimentos."},
+ {id:"microtubulos",name:"Microtúbulos",color:"#2862ad",group:"structures",audio:"Los microtúbulos son tubos huecos que forman parte del citoesqueleto. Su función es dar forma y sostén a la célula, servir como carreteras para transportar organelos y formar los cilios, flagelos y el huso mitótico. Sin ellos, la célula perdería su forma y no podría moverse."}
+];
+
+function speak(text){
+  if(!("speechSynthesis" in window)){alert("Este navegador no tiene disponible la función de voz.");return;}
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "es-ES";
+  utterance.rate = 0.82;
+  utterance.pitch = 1;
+  utterance.volume = 1;
+  const voices = window.speechSynthesis.getVoices();
+  const spanishVoice = voices.find(v => /^es(-|_)/i.test(v.lang));
+  if(spanishVoice) utterance.voice = spanishVoice;
+  window.speechSynthesis.speak(utterance);
+}
+document.getElementById("introAudio").addEventListener("click",()=>speak(introduction));
+
+function togglePart(item, button){
+  const targets = document.querySelectorAll(`.cell-svg [data-part="${item.id}"]`);
+  const currentlyOn = button.getAttribute("aria-pressed") === "true";
+  targets.forEach(el=>{
+    if(currentlyOn){
+      el.classList.remove("colored");
+      el.style.fill = "";
+      el.style.stroke = "";
+      el.style.strokeWidth = "";
+    }else{
+      el.classList.add("colored");
+      if(item.id === "membrana" || item.id === "membranaNuclear"){
+        el.style.fill = "none";
+        el.style.stroke = item.color;
+        el.style.strokeWidth = item.id === "membrana" ? "7" : "8";
+      }else{
+        el.style.fill = item.color;
+      }
+    }
+  });
+  button.setAttribute("aria-pressed",String(!currentlyOn));
+}
+function makeRow(item){
+  const li=document.createElement("li");
+  li.className="part-row";
+  const paint=document.createElement("button");
+  paint.className="paint-dot";
+  paint.type="button";
+  paint.style.backgroundColor=item.color;
+  paint.setAttribute("aria-label","Pintar o despintar "+item.name);
+  paint.setAttribute("aria-pressed","false");
+  paint.title="Pintar o despintar "+item.name;
+  paint.addEventListener("click",()=>togglePart(item,paint));
+  const name=document.createElement("span");
+  name.className="part-name";
+  name.textContent=item.name;
+  const audio=document.createElement("button");
+  audio.className="speak";
+  audio.type="button";
+  audio.textContent="🔊";
+  audio.setAttribute("aria-label","Escuchar explicación de "+item.name);
+  audio.title="Escuchar explicación";
+  audio.addEventListener("click",()=>speak(item.audio));
+  li.append(paint,name,audio);
+  return li;
+}
+data.forEach(item=>{
+  document.getElementById(item.group).appendChild(makeRow(item));
+});
+if("speechSynthesis" in window){
+  window.speechSynthesis.onvoiceschanged=()=>{};
+}
+</script>
+</body>
+</html>
